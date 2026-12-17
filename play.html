@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="MINDVERSE — عالم من الألغاز. لا تثق بأول إجابة تخطر ببالك.">
+<title>MINDVERSE — عالم من الألغاز</title>
+<link rel="manifest" href="play.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="puzzles.css">
+</head>
+<body>
+<div id="boot">
+  <div class="boot-mark">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#35e0ff"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="url(#bg1)" stroke-width="2.5" stroke-dasharray="6 8"/>
+      <path d="M28 68 L50 26 L72 68 M38 56 L62 56" fill="none" stroke="url(#bg1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="boot-word">MINDVERSE</div>
+  <div class="boot-line"><span></span></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="app"></div>
+<noscript><p style="padding:24px;color:#fff;font-family:sans-serif">MINDVERSE يحتاج JavaScript.</p></noscript>
+<script type="module" src="main2.js"></script>
+</body>
+</html>
