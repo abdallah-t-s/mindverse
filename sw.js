@@ -1,10 +1,10 @@
 /* MINDVERSE service worker — offline after first load */
-const CACHE = 'mindverse-v1';
+const CACHE = 'mindverse-v3';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest',
   'styles.css', 'puzzles.css',
-  'main.js', 'core.js', 'engine.js', 'types-a.js', 'types-b.js', 'types-c.js',
-  'content-a.js', 'content-b.js',
+  'main3.js', 'core.js', 'engine2.js', 'types-a2.js', 'types-b.js', 'types-c.js',
+  'content-a2.js', 'content-b.js',
   'fonts.css', 'cairo-arabic.woff2', 'cairo-latin.woff2',
   'icon.svg', 'icon-192.png', 'icon-512.png'
 ];
@@ -15,7 +15,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('mindverse-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -24,10 +24,10 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
+    caches.open(CACHE).then(c => c.match(req)).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       return res;
-    }).catch(() => caches.match('index.html')))
+    }).catch(() => req.mode === 'navigate' ? caches.open(CACHE).then(c => c.match('index.html')) : Response.error()))
   );
 });
